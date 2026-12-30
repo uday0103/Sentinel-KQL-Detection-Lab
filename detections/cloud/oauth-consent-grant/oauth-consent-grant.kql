@@ -1,0 +1,11 @@
+// CL-01: OAuth consent and permission grant audit activity
+// Sentinel table: AuditLogs. Confirm actual operation names and JSON fields in your tenant.
+AuditLogs
+| where TimeGenerated >= ago(7d)
+| where ActivityDisplayName has_any ("Consent to application", "Add delegated permission grant",
+                                      "Add app role assignment to service principal",
+                                      "Update application")
+| project TimeGenerated, ActivityDisplayName, OperationName, Result, ResultReason,
+          InitiatedBy, TargetResources, AdditionalDetails, CorrelationId
+| extend DetectionName = "OAuth application consent or permission change"
+| order by TimeGenerated desc
