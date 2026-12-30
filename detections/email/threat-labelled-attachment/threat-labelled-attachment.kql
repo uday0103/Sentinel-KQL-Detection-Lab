@@ -1,0 +1,19 @@
+// EM-01: email attachments with a malware/phishing verdict
+// Microsoft Defender XDR Advanced Hunting
+EmailAttachmentInfo
+| where Timestamp >= ago(7d)
+| where ThreatTypes has_any ("Malware", "Phish")
+| project Timestamp, NetworkMessageId, SenderFromAddress, RecipientEmailAddress,
+          FileName, FileType, FileExtension, SHA256, ThreatTypes, ThreatNames, DetectionMethods
+| join kind=leftouter (
+    EmailEvents
+    | where Timestamp >= ago(7d)
+    | project NetworkMessageId, Subject, DeliveryAction, DeliveryLocation, EmailDirection,
+              SenderFromDomain, RecipientEmailAddress
+) on NetworkMessageId
+| extend DetectionName = "Threat-labelled email attachment"
+| project Timestamp, SenderFromAddress, SenderFromDomain, RecipientEmailAddress,
+          Subject, FileName, FileType, FileExtension, SHA256, ThreatTypes,
+          ThreatNames, DetectionMethods, DeliveryAction, DeliveryLocation, EmailDirection,
+          NetworkMessageId, DetectionName
+| order by Timestamp desc
