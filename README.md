@@ -16,6 +16,7 @@ A practical detection-engineering portfolio project built around Microsoft Senti
 | EP-01 | Suspicious PowerShell command line | Defender XDR `DeviceProcessEvents` | T1059.001 |
 | EP-02 | Repeated remote logon failures | Defender XDR `DeviceLogonEvents` | T1110.001 |
 | EP-03 | Suspicious LOLBin execution | Defender XDR `DeviceProcessEvents` | T1218 |
+| EP-04 | Possible lateral movement across multiple devices | Defender XDR `DeviceLogonEvents` | T1021 |
 | EM-01 | Threat-labelled email attachment | Defender XDR `EmailAttachmentInfo` + `EmailEvents` | T1566.001 |
 | EM-02 | Suspicious inbox rule activity | Sentinel `OfficeActivity` | T1114.003 |
 | PR-01 | Privileged role assignment activity | Sentinel `AuditLogs` | T1098 |
