@@ -1,0 +1,11 @@
+// PR-01: Entra directory role assignment audit activity
+// Sentinel table: AuditLogs. Confirm exact ActivityDisplayName values in your tenant.
+AuditLogs
+| where TimeGenerated >= ago(7d)
+| where ActivityDisplayName has_any ("Add member to role", "Add eligible member to role",
+                                      "Add scoped member to role", "Remove member from role",
+                                      "role assignment")
+| project TimeGenerated, ActivityDisplayName, OperationName, Result, ResultReason,
+          InitiatedBy, TargetResources, AADTenantId, CorrelationId
+| extend DetectionName = "Privileged role assignment audit activity"
+| order by TimeGenerated desc
