@@ -1,0 +1,26 @@
+// ID-02: repeated failed sign-ins followed by success
+// Sentinel table: SigninLogs. Correlation is scoped to 30-minute buckets.
+let SignInEvents = materialize(
+    SigninLogs
+    | where TimeGenerated >= ago(1d)
+    | where isnotempty(UserPrincipalName) and isnotempty(IPAddress)
+    | extend Window = bin(TimeGenerated, 30m)
+    | project TimeGenerated, UserPrincipalName, IPAddress, ResultType, AppDisplayName, Window
+);
+let Failures =
+    SignInEvents
+    | where ResultType != "0"
+    | summarize FailedAttempts = count(), FirstFailure = min(TimeGenerated), LastFailure = max(TimeGenerated)
+        by UserPrincipalName, IPAddress, Window;
+let Successes =
+    SignInEvents
+    | where ResultType == "0"
+    | summarize SuccessfulSignIn = min(TimeGenerated), Applications = make_set(AppDisplayName, 20)
+        by UserPrincipalName, IPAddress, Window;
+Failures
+| where FailedAttempts >= 5
+| join kind=inner Successes on UserPrincipalName, IPAddress, Window
+| where SuccessfulSignIn >= FirstFailure and SuccessfulSignIn <= Window + 30m
+| extend DetectionName = "Repeated sign-in failures followed by success"
+| project UserPrincipalName, IPAddress, Window, FailedAttempts, FirstFailure, LastFailure, SuccessfulSignIn, Applications, DetectionName
+| order by SuccessfulSignIn desc
