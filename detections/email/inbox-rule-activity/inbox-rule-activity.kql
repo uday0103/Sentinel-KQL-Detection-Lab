@@ -1,0 +1,11 @@
+// EM-02: inbox rule creation/update with potentially risky actions
+// Microsoft Sentinel — OfficeActivity; inspect actual schema in your workspace.
+OfficeActivity
+| where TimeGenerated >= ago(7d)
+| where Operation has_any ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules")
+| extend ParamsText = tostring(Parameters)
+| where ParamsText has_any ("ForwardTo", "RedirectTo", "DeleteMessage", "MoveToFolder", "ForwardAsAttachment")
+| project TimeGenerated, UserId, Operation, ClientIP, OfficeWorkload,
+          MailboxOwnerUPN, Parameters, ResultStatus
+| extend DetectionName = "Inbox rule activity with forwarding or concealment indicators"
+| order by TimeGenerated desc
