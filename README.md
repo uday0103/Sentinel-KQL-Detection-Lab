@@ -23,33 +23,6 @@ A practical detection-engineering portfolio project built around Microsoft Senti
 
 Every detection folder contains a `.kql` file and a README describing the scenario, prerequisites, expected alert, SOC triage, mitigation, ATT&CK mapping, and tuning considerations.
 
-## Repository structure
-
-```text
-detections/
-  identity/
-    password-spray/
-    brute-force-success/
-    multi-country-signin/
-    high-risk-signin/
-    authentication-method-change/
-  endpoint/
-    suspicious-powershell/
-    remote-logon-failures/
-    lolbin-execution/
-  email/
-    threat-labelled-attachment/
-    inbox-rule-activity/
-  privilege/
-    privileged-role-assignment/
-  cloud/
-    oauth-consent-grant/
-docs/
-  deployment-and-validation.md
-  triage-playbook.md
-  tuning-guide.md
-```
-
 ## Data source requirements
 
 - **Sentinel:** `SigninLogs` and `AuditLogs` require Entra ID sign-in/audit log ingestion. `OfficeActivity` requires the relevant Microsoft 365 audit connector and events.
