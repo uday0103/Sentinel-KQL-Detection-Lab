@@ -1,28 +1,38 @@
 # Sentinel KQL Detection Lab
 
-A practical detection-engineering portfolio project built around Microsoft Sentinel, Microsoft Entra ID, and Microsoft Defender XDR. This lab demonstrates how to translate attack behaviour into KQL, investigate results, map detections to MITRE ATT&CK, and recommend defensive actions.
+A practical detection-engineering portfolio project built around Microsoft Sentinel, Microsoft Entra ID, and Microsoft Defender XDR. It demonstrates how to translate attack behaviour into KQL, investigate results, map detections to MITRE ATT&CK, and recommend defensive actions.
 
 > **Validation note:** These are detection starting points, not production-ready rules. Validate schemas, field values, thresholds, and performance in an authorised lab before deployment. Queries are authored but not claimed as tested in a live customer tenant.
 
+## Quick navigation
+
+- [Identity detections](detections/identity/)
+- [Endpoint detections](detections/endpoint/)
+- [Email detections](detections/email/)
+- [Privilege detections](detections/privilege/)
+- [Cloud detections](detections/cloud/)
+- [Investigation playbooks](playbooks/)
+- [Deployment and validation](docs/deployment-and-validation.md)
+- [SOC triage playbook](docs/triage-playbook.md)
+- [Tuning guide](docs/tuning-guide.md)
+
 ## Detection catalogue
 
-| ID | Detection | Data source | ATT&CK |
-|---|---|---|---|
-| ID-01 | Password spray | Sentinel `SigninLogs` | T1110.003 |
-| ID-02 | Brute force followed by success | Sentinel `SigninLogs` | T1110.001 |
-| ID-03 | Multiple-country sign-in indicator | Sentinel `SigninLogs` | T1078 |
-| ID-04 | High-risk sign-in | Sentinel `SigninLogs` risk fields | T1078 |
-| ID-05 | Authentication method change activity | Sentinel `AuditLogs` | T1098 |
-| EP-01 | Suspicious PowerShell command line | Defender XDR `DeviceProcessEvents` | T1059.001 |
-| EP-02 | Repeated remote logon failures | Defender XDR `DeviceLogonEvents` | T1110.001 |
-| EP-03 | Suspicious LOLBin execution | Defender XDR `DeviceProcessEvents` | T1218 |
-| EP-04 | Possible lateral movement across multiple devices | Defender XDR `DeviceLogonEvents` | T1021 |
-| EM-01 | Threat-labelled email attachment | Defender XDR `EmailAttachmentInfo` + `EmailEvents` | T1566.001 |
-| EM-02 | Suspicious inbox rule activity | Sentinel `OfficeActivity` | T1114.003 |
-| PR-01 | Privileged role assignment activity | Sentinel `AuditLogs` | T1098 |
-| CL-01 | OAuth consent / permission grant activity | Sentinel `AuditLogs` | T1098.003 |
-
-Every detection folder contains a `.kql` file and a README describing the scenario, prerequisites, expected alert, SOC triage, mitigation, ATT&CK mapping, and tuning considerations.
+| ID | Detection | KQL query | Investigation guide | Data source | ATT&CK |
+|---|---|---|---|---|---|
+| ID-01 | Password spray | [KQL](detections/identity/ID-01-password-spray.kql) | [Playbook](playbooks/ID-01-password-spray.md) | Sentinel SigninLogs | T1110.003 |
+| ID-02 | Brute force followed by success | [KQL](detections/identity/ID-02-brute-force-success.kql) | [Playbook](playbooks/ID-02-brute-force-success.md) | Sentinel SigninLogs | T1110.001 |
+| ID-03 | Multiple-country sign-in indicator | [KQL](detections/identity/ID-03-multi-country-signin.kql) | [Playbook](playbooks/ID-03-multi-country-signin.md) | Sentinel SigninLogs | T1078 |
+| ID-04 | High-risk sign-in | [KQL](detections/identity/ID-04-high-risk-signin.kql) | [Playbook](playbooks/ID-04-high-risk-signin.md) | Sentinel SigninLogs | T1078 |
+| ID-05 | Authentication method change | [KQL](detections/identity/ID-05-authentication-method-change.kql) | [Playbook](playbooks/ID-05-authentication-method-change.md) | Sentinel AuditLogs | T1098 |
+| EP-01 | Suspicious PowerShell | [KQL](detections/endpoint/EP-01-suspicious-powershell.kql) | [Playbook](playbooks/EP-01-suspicious-powershell.md) | Defender DeviceProcessEvents | T1059.001 |
+| EP-02 | Repeated remote logon failures | [KQL](detections/endpoint/EP-02-remote-logon-failures.kql) | [Playbook](playbooks/EP-02-remote-logon-failures.md) | Defender DeviceLogonEvents | T1110.001 |
+| EP-03 | Suspicious LOLBin execution | [KQL](detections/endpoint/EP-03-lolbin-execution.kql) | [Playbook](playbooks/EP-03-lolbin-execution.md) | Defender DeviceProcessEvents | T1218 |
+| EP-04 | Possible lateral movement | [KQL](detections/endpoint/EP-04-lateral-movement-multi-device.kql) | [Playbook](playbooks/EP-04-lateral-movement-multi-device.md) | Defender DeviceLogonEvents | T1021 |
+| EM-01 | Threat-labelled email attachment | [KQL](detections/email/EM-01-threat-labelled-attachment.kql) | [Playbook](playbooks/EM-01-threat-labelled-attachment.md) | Defender EmailAttachmentInfo + EmailEvents | T1566.001 |
+| EM-02 | Suspicious inbox rule activity | [KQL](detections/email/EM-02-inbox-rule-activity.kql) | [Playbook](playbooks/EM-02-inbox-rule-activity.md) | Sentinel OfficeActivity | T1114.003 |
+| PR-01 | Privileged role assignment | [KQL](detections/privilege/PR-01-privileged-role-assignment.kql) | [Playbook](playbooks/PR-01-privileged-role-assignment.md) | Sentinel AuditLogs | T1098 |
+| CL-01 | OAuth consent / permission grant | [KQL](detections/cloud/CL-01-oauth-consent-grant.kql) | [Playbook](playbooks/CL-01-oauth-consent-grant.md) | Sentinel AuditLogs | T1098.003 |
 
 ## Data source requirements
 
@@ -32,19 +42,17 @@ Every detection folder contains a `.kql` file and a README describing the scenar
 
 ## Workflow
 
-1. Read the detection README and confirm its data-source prerequisites.
-2. Run the query over a controlled time range in an authorised lab.
+1. Open the KQL query and its matching investigation playbook.
+2. Confirm the data-source prerequisites and run it over a controlled time range in an authorised lab.
 3. Inspect representative events, validate field values, and tune thresholds.
 4. Correlate identity, endpoint, email, and audit evidence.
 5. Convert validated logic into the appropriate Sentinel analytics rule or Defender detection workflow.
 6. Configure entity mapping, severity, incident grouping, suppression, and response instructions.
 7. Record test date, outcome, false positives, and query version.
 
-Guides: [Deployment and validation](docs/deployment-and-validation.md) · [SOC triage playbook](docs/triage-playbook.md) · [Tuning guide](docs/tuning-guide.md)
-
 ## Important limitations
 
-- Multiple-country sign-ins are only an impossible-travel **indicator**, not proof. VPNs, proxies, mobile networks, and geolocation errors can cause false positives.
+- Multiple-country sign-ins are an indicator, not proof of impossible travel. VPNs, proxies, mobile networks, and geolocation errors can cause false positives.
 - A process name or command-line pattern is not proof of malicious execution.
 - A mailbox rule or OAuth consent event requires context and approval checks.
 - Risk fields and audit operation names depend on licensing, ingestion, and tenant configuration.
