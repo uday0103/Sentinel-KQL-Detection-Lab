@@ -16,6 +16,12 @@ A practical detection-engineering portfolio project built around Microsoft Senti
 - [SOC triage playbook](docs/triage-playbook.md)
 - [Tuning guide](docs/tuning-guide.md)
 
+## Architecture overview
+
+![Sentinel KQL Detection Lab architecture](screenshots/sentinel-kql-architecture.svg)
+
+The diagram shows the intended flow from security telemetry sources into Sentinel, through KQL detection logic, and into the matching SOC investigation playbooks. Defender XDR tables may be queried in Advanced Hunting or through the relevant Sentinel integration, depending on the environment.
+
 ## Detection catalogue
 
 | ID | Detection | KQL query | Investigation guide | Data source | ATT&CK |
@@ -65,7 +71,7 @@ A practical detection-engineering portfolio project built around Microsoft Senti
 **Uday Kumar** — Cybersecurity / SOC Analyst portfolio
 
 - GitHub: [@uday0103](https://github.com/uday0103)
-- LinkedIn: [Uday Kumar](https://www.linkedin.com/in/uday-kumar-0b5564348/)
+- LinkedIn: [Uday Kumar](https://www.linkedin.com/in/uday-kumar-botlagunta-0b5564348)
 - Portfolio: [Personal portfolio](https://uday-kumar-portfolio-three.vercel.app/)
 
 ## References

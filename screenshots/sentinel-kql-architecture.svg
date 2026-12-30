@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#071525"/><stop offset="1" stop-color="#030b14"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1600" height="760" rx="24" fill="url(#bg)"/>
+<g stroke="#102a40" opacity=".55"><path d="M0 40H1600M0 80H1600M0 120H1600M0 160H1600M0 200H1600M0 240H1600M0 280H1600M0 320H1600M0 360H1600M0 400H1600M0 440H1600M0 480H1600M0 520H1600M0 560H1600M0 600H1600M0 640H1600M0 680H1600M0 720H1600"/></g>
+<text x="800" y="88" text-anchor="middle" fill="#00d9ff" font-family="Arial,sans-serif" font-size="40" font-weight="700">SOC DETECTION &amp; INVESTIGATION ARCHITECTURE</text>
+<text x="800" y="132" text-anchor="middle" fill="#b9ccdf" font-family="Arial,sans-serif" font-size="22">Microsoft Sentinel • Defender XDR • KQL • MITRE ATT&amp;CK</text>
+<g font-family="Arial,sans-serif" filter="url(#glow)">
+<rect x="45" y="220" width="320" height="350" rx="22" fill="#0c2034" stroke="#00d9ff" stroke-width="3"/>
+<text x="205" y="265" fill="#00d9ff" font-size="27" font-weight="700" text-anchor="middle">DATA SOURCES</text>
+<text x="75" y="315" fill="#f2f7fc" font-size="21" font-weight="700">Microsoft Entra ID</text><text x="75" y="345" fill="#c5d6e6" font-size="18">SigninLogs • AuditLogs</text>
+<text x="75" y="395" fill="#f2f7fc" font-size="21" font-weight="700">Microsoft Defender XDR</text><text x="75" y="425" fill="#c5d6e6" font-size="18">DeviceProcessEvents</text><text x="75" y="453" fill="#c5d6e6" font-size="18">DeviceLogonEvents</text>
+<text x="75" y="503" fill="#f2f7fc" font-size="21" font-weight="700">Microsoft 365</text><text x="75" y="533" fill="#c5d6e6" font-size="18">OfficeActivity • EmailEvents</text>
+<rect x="465" y="285" width="275" height="220" rx="22" fill="#0c2034" stroke="#20aaff" stroke-width="3"/>
+<text x="602" y="350" fill="#00cfff" font-size="27" font-weight="700" text-anchor="middle">MICROSOFT</text><text x="602" y="385" fill="#00cfff" font-size="27" font-weight="700" text-anchor="middle">SENTINEL</text><text x="602" y="435" fill="#e7f1fb" font-size="19" text-anchor="middle">SIEM / SOAR</text>
+<rect x="840" y="285" width="275" height="220" rx="22" fill="#0c2034" stroke="#00d9ff" stroke-width="3"/>
+<text x="977" y="355" fill="#00d9ff" font-size="27" font-weight="700" text-anchor="middle">KQL DETECTION</text><text x="977" y="390" fill="#00d9ff" font-size="27" font-weight="700" text-anchor="middle">RULES</text><text x="977" y="440" fill="#e7f1fb" font-size="20" text-anchor="middle">15 custom rules</text>
+<rect x="1215" y="220" width="340" height="350" rx="22" fill="#0c2034" stroke="#00d6a0" stroke-width="3"/>
+<text x="1385" y="265" fill="#00e2ad" font-size="27" font-weight="700" text-anchor="middle">SOC PLAYBOOKS</text>
+<g fill="#eaf4fc" font-family="Arial,sans-serif" font-size="20"><text x="1260" y="330">✓  Alert triage</text><text x="1260" y="380">✓  Evidence correlation</text><text x="1260" y="430">✓  False-positive tuning</text><text x="1260" y="480">✓  Containment guidance</text></g>
+</g>
+<g stroke="#00d9ff" stroke-width="6" fill="none" filter="url(#glow)"><path d="M365 395H450l-18 -14m18 14l-18 14"/><path d="M740 395H825l-18 -14m18 14l-18 14"/><path d="M1115 395H1200l-18 -14m18 14l-18 14"/></g>
+<rect x="180" y="630" width="1240" height="75" rx="16" fill="#0b1c2e" stroke="#31516b" stroke-width="2"/>
+<text x="800" y="675" text-anchor="middle" fill="#dceaf6" font-family="Arial,sans-serif" font-size="21">Authored detection logic • Validate schemas, thresholds, and results in an authorised lab before deployment</text>
+</svg>
