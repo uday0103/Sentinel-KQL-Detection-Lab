@@ -1,0 +1,12 @@
+// PR-02: Windows account creation and security-group membership changes
+// Microsoft Sentinel — SecurityEvent (Windows Security Events via AMA/agent)
+SecurityEvent
+| where TimeGenerated >= ago(1d)
+| where EventID in (4720, 4728, 4732, 4756)
+| project TimeGenerated, Computer, EventID, Activity, Account,
+          SubjectAccount, TargetAccount, TargetUserName, MemberName
+| extend DetectionName = case(
+    EventID == 4720, "Windows user account created",
+    EventID in (4728, 4732, 4756), "Windows security group membership changed",
+    "Windows account or group change")
+| order by TimeGenerated desc

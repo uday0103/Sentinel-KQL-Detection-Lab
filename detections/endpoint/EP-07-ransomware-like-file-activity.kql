@@ -1,0 +1,16 @@
+// EP-07: High-volume file modification activity that may indicate ransomware
+// Microsoft Defender XDR Advanced Hunting — DeviceFileEvents
+// Tune the threshold and ActionType values against your tenant's telemetry.
+DeviceFileEvents
+| where Timestamp >= ago(1h)
+| where ActionType in~ ("FileModified", "FileRenamed", "FileCreated")
+| summarize
+    FileEventCount = count(),
+    DistinctFiles = dcount(strcat(FolderPath, "/", FileName)),
+    SampleFiles = make_set(strcat(FolderPath, "/", FileName), 10),
+    SHA1Values = make_set(SHA1, 10)
+    by DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName,
+       bin(Timestamp, 10m)
+| where FileEventCount >= 100 and DistinctFiles >= 75
+| extend DetectionName = "Ransomware-like high-volume file activity"
+| order by FileEventCount desc

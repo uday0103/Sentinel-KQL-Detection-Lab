@@ -8,6 +8,10 @@
 | `AuditLogs` | Microsoft Sentinel Logs | Entra ID audit logs connected to the workspace |
 | `OfficeActivity` | Microsoft Sentinel Logs | Microsoft 365 audit events ingested |
 | `DeviceProcessEvents` | Defender XDR Advanced Hunting | Microsoft Defender for Endpoint |
+| `DeviceFileEvents`, `DeviceNetworkEvents` | Defender XDR Advanced Hunting | Microsoft Defender for Endpoint |
+| `CloudAppEvents` | Defender XDR Advanced Hunting | Supported Defender for Cloud Apps telemetry/integration |
+| `SecurityEvent` | Microsoft Sentinel Logs | Windows Security Events collected by AMA/agent |
+| `AzureActivity` | Microsoft Sentinel Logs | Azure subscription activity logs exported to workspace |
 | `EmailAttachmentInfo`, `EmailEvents` | Defender XDR Advanced Hunting | Microsoft Defender for Office 365 |
 
 A table being documented by Microsoft does not mean it is enabled in a particular tenant. Check the available tables and columns in your own portal.

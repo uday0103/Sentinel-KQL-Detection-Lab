@@ -1,0 +1,19 @@
+// EP-08: Repeated outbound connections over selected non-standard ports
+// Microsoft Defender XDR Advanced Hunting — DeviceNetworkEvents
+// This is a heuristic; review destination reputation and process context.
+DeviceNetworkEvents
+| where Timestamp >= ago(1h)
+| where ActionType =~ "ConnectionSuccess"
+| where RemotePort !in (53, 80, 123, 443, 445, 587, 993, 995)
+| where isnotempty(RemoteIP)
+| summarize
+    ConnectionCount = count(),
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp),
+    RemotePorts = make_set(RemotePort, 20),
+    RemoteUrls = make_set(RemoteUrl, 10)
+    by DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName,
+       InitiatingProcessSHA1, RemoteIP
+| where ConnectionCount >= 15
+| extend DetectionName = "Repeated outbound connections over non-standard ports"
+| order by ConnectionCount desc

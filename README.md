@@ -37,15 +37,20 @@ The diagram shows the intended flow from security telemetry sources into Sentine
 | EP-04 | Possible lateral movement | [KQL](detections/endpoint/EP-04-lateral-movement-multi-device.kql) | [Playbook](playbooks/EP-04-lateral-movement-multi-device.md) | Defender DeviceLogonEvents | T1021 |
 | EP-05 | Potential scheduled task creation | [KQL](detections/endpoint/EP-05-scheduled-task-creation.kql) | [Playbook](playbooks/EP-05-scheduled-task-creation.md) | Defender DeviceProcessEvents | T1053.005 |
 | EP-06 | Potential Windows service creation | [KQL](detections/endpoint/EP-06-windows-service-creation.kql) | [Playbook](playbooks/EP-06-windows-service-creation.md) | Defender DeviceProcessEvents | T1543.003 |
+| EP-07 | Ransomware-like file activity | [KQL](detections/endpoint/EP-07-ransomware-like-file-activity.kql) | [Playbook](playbooks/EP-07-ransomware-like-file-activity.md) | Defender DeviceFileEvents | T1486 |
+| EP-08 | Repeated outbound connections over non-standard ports | [KQL](detections/endpoint/EP-08-unusual-outbound-network-connections.kql) | [Playbook](playbooks/EP-08-unusual-outbound-network-connections.md) | Defender DeviceNetworkEvents | T1571 |
 | EM-01 | Threat-labelled email attachment | [KQL](detections/email/EM-01-threat-labelled-attachment.kql) | [Playbook](playbooks/EM-01-threat-labelled-attachment.md) | Defender EmailAttachmentInfo + EmailEvents | T1566.001 |
 | EM-02 | Suspicious inbox rule activity | [KQL](detections/email/EM-02-inbox-rule-activity.kql) | [Playbook](playbooks/EM-02-inbox-rule-activity.md) | Sentinel OfficeActivity | T1114.003 |
 | PR-01 | Privileged role assignment | [KQL](detections/privilege/PR-01-privileged-role-assignment.kql) | [Playbook](playbooks/PR-01-privileged-role-assignment.md) | Sentinel AuditLogs | T1098 |
+| PR-02 | Windows account creation and security-group changes | [KQL](detections/privilege/PR-02-windows-account-and-group-changes.kql) | [Playbook](playbooks/PR-02-windows-account-and-group-changes.md) | Sentinel SecurityEvent | T1136.001 / T1098 |
 | CL-01 | OAuth consent / permission grant | [KQL](detections/cloud/CL-01-oauth-consent-grant.kql) | [Playbook](playbooks/CL-01-oauth-consent-grant.md) | Sentinel AuditLogs | T1098.003 |
+| CL-02 | Azure network security configuration change | [KQL](detections/cloud/CL-02-azure-network-security-configuration-change.kql) | [Playbook](playbooks/CL-02-azure-network-security-configuration-change.md) | Sentinel AzureActivity | T1562.007 |
+| CL-03 | High-volume cloud file download activity | [KQL](detections/cloud/CL-03-unusual-cloud-file-download-volume.kql) | [Playbook](playbooks/CL-03-unusual-cloud-file-download-volume.md) | Defender CloudAppEvents | T1530 |
 
 ## Data source requirements
 
-- **Sentinel:** `SigninLogs` and `AuditLogs` require Entra ID sign-in/audit log ingestion. `OfficeActivity` requires the relevant Microsoft 365 audit connector and events.
-- **Defender XDR:** `DeviceProcessEvents`, `DeviceLogonEvents`, `EmailAttachmentInfo`, and `EmailEvents` require the corresponding Defender telemetry. Run these in Defender XDR Advanced Hunting, or confirm that the relevant data is available through your Sentinel/Defender integration.
+- **Sentinel:** `SigninLogs` and `AuditLogs` require Entra ID sign-in/audit log ingestion. `OfficeActivity` requires the relevant Microsoft 365 audit connector and events. `SecurityEvent` requires Windows Security Event collection; `AzureActivity` requires Azure subscription activity-log export.
+- **Defender XDR:** `DeviceProcessEvents`, `DeviceLogonEvents`, `DeviceFileEvents`, `DeviceNetworkEvents`, `CloudAppEvents`, `EmailAttachmentInfo`, and `EmailEvents` require the corresponding Defender telemetry and supported integrations. Run these in Defender XDR Advanced Hunting, or confirm that the relevant data is available through your Sentinel/Defender integration.
 - **Schema differences:** Operation names, risk fields, and event values can vary. Inspect real records and current Microsoft schema documentation before scheduling rules.
 
 ## Workflow

@@ -13,7 +13,7 @@
 <rect x="465" y="285" width="275" height="220" rx="22" fill="#0c2034" stroke="#20aaff" stroke-width="3"/>
 <text x="602" y="350" fill="#00cfff" font-size="27" font-weight="700" text-anchor="middle">MICROSOFT</text><text x="602" y="385" fill="#00cfff" font-size="27" font-weight="700" text-anchor="middle">SENTINEL</text><text x="602" y="435" fill="#e7f1fb" font-size="19" text-anchor="middle">SIEM / SOAR</text>
 <rect x="840" y="285" width="275" height="220" rx="22" fill="#0c2034" stroke="#00d9ff" stroke-width="3"/>
-<text x="977" y="355" fill="#00d9ff" font-size="27" font-weight="700" text-anchor="middle">KQL DETECTION</text><text x="977" y="390" fill="#00d9ff" font-size="27" font-weight="700" text-anchor="middle">RULES</text><text x="977" y="440" fill="#e7f1fb" font-size="20" text-anchor="middle">15 custom rules</text>
+<text x="977" y="355" fill="#00d9ff" font-size="27" font-weight="700" text-anchor="middle">KQL DETECTION</text><text x="977" y="390" fill="#00d9ff" font-size="27" font-weight="700" text-anchor="middle">RULES</text><text x="977" y="440" fill="#e7f1fb" font-size="20" text-anchor="middle">20 custom rules</text>
 <rect x="1215" y="220" width="340" height="350" rx="22" fill="#0c2034" stroke="#00d6a0" stroke-width="3"/>
 <text x="1385" y="265" fill="#00e2ad" font-size="27" font-weight="700" text-anchor="middle">SOC PLAYBOOKS</text>
 <g fill="#eaf4fc" font-family="Arial,sans-serif" font-size="20"><text x="1260" y="330">✓  Alert triage</text><text x="1260" y="380">✓  Evidence correlation</text><text x="1260" y="430">✓  False-positive tuning</text><text x="1260" y="480">✓  Containment guidance</text></g>

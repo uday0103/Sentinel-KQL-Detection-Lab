@@ -1,0 +1,15 @@
+// CL-03: High-volume cloud file download activity by one account
+// Microsoft Defender XDR Advanced Hunting — CloudAppEvents
+// Confirm ActionType values for the connected cloud applications before use.
+CloudAppEvents
+| where Timestamp >= ago(1h)
+| where ActionType has_any ("FileDownloaded", "FileSyncDownloadedFull")
+| summarize
+    DownloadEvents = count(),
+    SampleObjects = make_set(ObjectName, 10),
+    Applications = make_set(Application, 10),
+    SourceIPs = make_set(IPAddress, 10)
+    by AccountId, bin(Timestamp, 15m)
+| where DownloadEvents >= 50
+| extend DetectionName = "High-volume cloud file download activity"
+| order by DownloadEvents desc

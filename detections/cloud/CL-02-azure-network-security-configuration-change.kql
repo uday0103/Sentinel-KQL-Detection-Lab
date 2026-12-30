@@ -1,0 +1,14 @@
+// CL-02: Azure network security control configuration changes
+// Microsoft Sentinel — AzureActivity
+AzureActivity
+| where TimeGenerated >= ago(1d)
+| where ActivityStatusValue =~ "Succeeded"
+| where OperationNameValue has_any (
+    "Microsoft.Network/networkSecurityGroups/securityRules/write",
+    "Microsoft.Network/networkSecurityGroups/write",
+    "Microsoft.Network/azureFirewalls/write")
+| project TimeGenerated, Caller, CallerIpAddress, ResourceGroup,
+          ResourceProviderValue, OperationNameValue, ActivityStatusValue,
+          _ResourceId, CorrelationId
+| extend DetectionName = "Azure network security configuration changed"
+| order by TimeGenerated desc
