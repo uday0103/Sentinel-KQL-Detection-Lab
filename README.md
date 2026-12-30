@@ -29,6 +29,8 @@ A practical detection-engineering portfolio project built around Microsoft Senti
 | EP-02 | Repeated remote logon failures | [KQL](detections/endpoint/EP-02-remote-logon-failures.kql) | [Playbook](playbooks/EP-02-remote-logon-failures.md) | Defender DeviceLogonEvents | T1110.001 |
 | EP-03 | Suspicious LOLBin execution | [KQL](detections/endpoint/EP-03-lolbin-execution.kql) | [Playbook](playbooks/EP-03-lolbin-execution.md) | Defender DeviceProcessEvents | T1218 |
 | EP-04 | Possible lateral movement | [KQL](detections/endpoint/EP-04-lateral-movement-multi-device.kql) | [Playbook](playbooks/EP-04-lateral-movement-multi-device.md) | Defender DeviceLogonEvents | T1021 |
+| EP-05 | Potential scheduled task creation | [KQL](detections/endpoint/EP-05-scheduled-task-creation.kql) | [Playbook](playbooks/EP-05-scheduled-task-creation.md) | Defender DeviceProcessEvents | T1053.005 |
+| EP-06 | Potential Windows service creation | [KQL](detections/endpoint/EP-06-windows-service-creation.kql) | [Playbook](playbooks/EP-06-windows-service-creation.md) | Defender DeviceProcessEvents | T1543.003 |
 | EM-01 | Threat-labelled email attachment | [KQL](detections/email/EM-01-threat-labelled-attachment.kql) | [Playbook](playbooks/EM-01-threat-labelled-attachment.md) | Defender EmailAttachmentInfo + EmailEvents | T1566.001 |
 | EM-02 | Suspicious inbox rule activity | [KQL](detections/email/EM-02-inbox-rule-activity.kql) | [Playbook](playbooks/EM-02-inbox-rule-activity.md) | Sentinel OfficeActivity | T1114.003 |
 | PR-01 | Privileged role assignment | [KQL](detections/privilege/PR-01-privileged-role-assignment.kql) | [Playbook](playbooks/PR-01-privileged-role-assignment.md) | Sentinel AuditLogs | T1098 |

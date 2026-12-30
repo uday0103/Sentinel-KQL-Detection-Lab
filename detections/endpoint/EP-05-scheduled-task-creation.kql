@@ -1,0 +1,14 @@
+// EP-05: scheduled task creation indicators
+// Microsoft Defender XDR Advanced Hunting — DeviceProcessEvents
+// Review task name, command, parent process, and user context before escalation.
+DeviceProcessEvents
+| where Timestamp >= ago(1d)
+| where
+    (FileName =~ "schtasks.exe" and ProcessCommandLine has "/create")
+    or (FileName in~ ("powershell.exe", "pwsh.exe") and
+        ProcessCommandLine has_any ("Register-ScheduledTask", "New-ScheduledTask"))
+| project Timestamp, DeviceName, AccountDomain, AccountName, FileName,
+          ProcessCommandLine, InitiatingProcessFileName,
+          InitiatingProcessCommandLine, SHA1, ReportId
+| extend DetectionName = "Potential scheduled task creation"
+| order by Timestamp desc

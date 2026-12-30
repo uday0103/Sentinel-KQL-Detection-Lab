@@ -1,0 +1,14 @@
+// EP-06: Windows service creation command-line indicators
+// Microsoft Defender XDR Advanced Hunting — DeviceProcessEvents
+// Validate the service name, binary path, signer, and initiating process.
+DeviceProcessEvents
+| where Timestamp >= ago(1d)
+| where
+    (FileName =~ "sc.exe" and ProcessCommandLine has "create")
+    or (FileName in~ ("powershell.exe", "pwsh.exe") and
+        ProcessCommandLine has_any ("New-Service", "sc.exe create"))
+| project Timestamp, DeviceName, AccountDomain, AccountName, FileName,
+          ProcessCommandLine, InitiatingProcessFileName,
+          InitiatingProcessCommandLine, SHA1, ReportId
+| extend DetectionName = "Potential Windows service creation"
+| order by Timestamp desc
