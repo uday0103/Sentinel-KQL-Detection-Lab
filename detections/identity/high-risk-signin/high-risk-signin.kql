@@ -1,0 +1,10 @@
+// ID-04: high-risk Entra sign-in events
+// Confirm RiskLevelDuringSignIn is available and populated in your SigninLogs schema.
+SigninLogs
+| where TimeGenerated >= ago(1d)
+| where tostring(RiskLevelDuringSignIn) =~ "high"
+| project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName,
+          ResultType, ResultDescription, RiskLevelDuringSignIn, RiskState,
+          ConditionalAccessStatus, LocationDetails
+| extend DetectionName = "High-risk Entra sign-in"
+| order by TimeGenerated desc
