@@ -1,0 +1,9 @@
+// ID-05: Entra authentication method registration/change activity
+// Sentinel table: AuditLogs. Review actual ActivityDisplayName values in your tenant.
+AuditLogs
+| where TimeGenerated >= ago(7d)
+| where ActivityDisplayName has_any ("authentication method", "strong authentication", "security info")
+| project TimeGenerated, ActivityDisplayName, OperationName, Result, ResultReason,
+          InitiatedBy, TargetResources, AdditionalDetails, CorrelationId
+| extend DetectionName = "Authentication method change activity"
+| order by TimeGenerated desc
