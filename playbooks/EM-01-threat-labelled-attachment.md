@@ -9,7 +9,7 @@ Find email attachments that have a provider threat verdict indicating malware or
 - Confirm current column names and table availability in the Defender portal schema reference.
 
 ## KQL
-See [threat-labelled-attachment.kql](threat-labelled-attachment.kql).
+See [threat-labelled-attachment.kql](../detections/email/EM-01-threat-labelled-attachment.kql).
 
 ## Expected alert
 Attachment timestamp, filename, extension, file hash (when populated), verdict, detection method, sender, recipient, subject, and delivery action.

@@ -9,7 +9,7 @@ Detect process command lines that contain common high-risk PowerShell execution 
 - This is a Defender XDR hunting query. It is not a native Sentinel workspace query unless the relevant data is available through the supported Defender/Sentinel integration or ingestion design.
 
 ## KQL
-See [suspicious-powershell.kql](suspicious-powershell.kql).
+See [suspicious-powershell.kql](../detections/endpoint/EP-01-suspicious-powershell.kql).
 
 ## Expected alert
 Timestamp, device, account, process command line, initiating process, and process SHA-1 where available.

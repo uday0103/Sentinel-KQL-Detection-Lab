@@ -9,7 +9,7 @@ Identify execution of commonly abused Windows utilities when their command lines
 - The rule uses process names and command-line patterns as leads; it does not establish malicious intent.
 
 ## KQL
-See [lolbin-execution.kql](lolbin-execution.kql).
+See [lolbin-execution.kql](../detections/endpoint/EP-03-lolbin-execution.kql).
 
 ## Expected alert
 Device, account, process name, command line, initiating process, hash, and event timestamp.

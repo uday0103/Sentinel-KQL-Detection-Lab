@@ -9,7 +9,7 @@ Identify sign-ins that carry a high risk level in the Entra sign-in telemetry av
 - The query checks both failed and successful events; the result includes the result code for context.
 
 ## KQL
-See [high-risk-signin.kql](high-risk-signin.kql).
+See [high-risk-signin.kql](../detections/identity/ID-04-high-risk-signin.kql).
 
 ## Expected alert
 User, IP, application, risk level, risk state, sign-in result, and event timestamp.

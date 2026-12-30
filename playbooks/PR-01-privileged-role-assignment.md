@@ -9,7 +9,7 @@ Track Entra directory role assignment operations so analysts can review unexpect
 - Activity display names vary by event source and tenant. The query uses a broad case-insensitive match for role and role-assignment activity; inspect actual values before relying on it.
 
 ## KQL
-See [privileged-role-assignment.kql](privileged-role-assignment.kql).
+See [privileged-role-assignment.kql](../detections/privilege/PR-01-privileged-role-assignment.kql).
 
 ## Expected alert
 Time, activity, initiating user/app, result, and target-resource JSON for investigation.

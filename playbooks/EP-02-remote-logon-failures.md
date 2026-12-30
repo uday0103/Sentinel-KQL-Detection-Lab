@@ -9,7 +9,7 @@ A device records repeated failed remote logon attempts against one or more accou
 - The query filters `ActionType == "LogonFailed"` and remote logon types. Confirm the actual ActionType and LogonType values in your tenant.
 
 ## KQL
-See [remote-logon-failures.kql](remote-logon-failures.kql).
+See [remote-logon-failures.kql](../detections/endpoint/EP-02-remote-logon-failures.kql).
 
 ## Expected alert
 Device, remote IP, targeted account, failure count, distinct accounts, logon types, and failure reasons.

@@ -9,7 +9,7 @@ Identify mailbox rule creation or modification events. Attackers with mailbox ac
 - The query looks for operation names containing inbox-rule activity and searches the `Parameters` dynamic payload for redirect, forward, delete, or move-related values. Confirm the exact operation and parameter representation in your tenant.
 
 ## KQL
-See [inbox-rule-activity.kql](inbox-rule-activity.kql).
+See [inbox-rule-activity.kql](../detections/email/EM-02-inbox-rule-activity.kql).
 
 ## Expected alert
 User, operation, client IP, mailbox, parameters, and audit timestamp.

@@ -9,7 +9,7 @@ A user has successful sign-ins recorded from more than one country in a short in
 - The query uses a 2-hour window and only compares distinct country strings. It does **not** calculate physical travel speed or distance.
 
 ## KQL
-See [multi-country-signin.kql](multi-country-signin.kql).
+See [multi-country-signin.kql](../detections/identity/ID-03-multi-country-signin.kql).
 
 ## Expected alert
 User, IP addresses, country values, application names, and first/last event timestamps for a two-hour window.

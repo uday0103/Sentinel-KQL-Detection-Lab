@@ -9,7 +9,7 @@ Monitor Entra audit events related to authentication method registration or chan
 - Activity names vary by tenant and service release. This query uses a text match and should be tuned after reviewing actual audit events.
 
 ## KQL
-See [authentication-method-change.kql](authentication-method-change.kql).
+See [authentication-method-change.kql](../detections/identity/ID-05-authentication-method-change.kql).
 
 ## Expected alert
 Timestamp, activity name, actor, result, target resources, and correlation ID.

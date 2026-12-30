@@ -9,7 +9,7 @@ A source IP attempts to authenticate to many distinct user accounts in a short p
 - This query counts failed sign-ins (`ResultType != "0"`) and distinct UPNs per source IP and 10-minute window.
 
 ## KQL
-See [password-spray.kql](password-spray.kql).
+See [password-spray.kql](../detections/identity/ID-01-password-spray.kql).
 
 ## Expected alert
 One row per IP and 10-minute period containing the attempt count, affected-account count, observed UPNs, applications, and result descriptions. The default threshold is at least 10 distinct accounts and 20 failed events; tune it to tenant baseline.

@@ -10,7 +10,7 @@ A single account records successful remote logons to several devices from the sa
 - `DeviceName` represents the device on which the logon event was recorded. `RemoteIP` is used as the source indicator where available.
 
 ## KQL
-See [lateral-movement-multi-device.kql](lateral-movement-multi-device.kql).
+See [lateral-movement-multi-device.kql](../detections/endpoint/EP-04-lateral-movement-multi-device.kql).
 
 ## Expected alert
 A row containing the account, remote IP, 15-minute window, number of target devices, target device list, logon types, and first/last observed timestamps. The initial threshold is three or more target devices in one window.

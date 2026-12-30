@@ -9,7 +9,7 @@ A user account experiences repeated failed sign-ins from one IP, followed by a s
 - The query groups on user, IP, and 30-minute time bucket. It is a correlation heuristic; events crossing a bucket boundary may not correlate.
 
 ## KQL
-See [brute-force-success.kql](brute-force-success.kql).
+See [brute-force-success.kql](../detections/identity/ID-02-brute-force-success.kql).
 
 ## Expected alert
 User, source IP, 30-minute window, failed-attempt count, and successful sign-in timestamp.
