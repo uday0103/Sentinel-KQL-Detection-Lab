@@ -1,0 +1,21 @@
+// EP-04: successful remote logons to multiple devices from one source
+// Microsoft Defender XDR Advanced Hunting — DeviceLogonEvents
+// This is a lateral-movement indicator; correlate with other telemetry before escalation.
+DeviceLogonEvents
+| where Timestamp >= ago(1d)
+| where ActionType == "LogonSuccess"
+| where LogonType in~ ("RemoteInteractive", "Network")
+| where isnotempty(AccountName) and isnotempty(DeviceName) and isnotempty(RemoteIP)
+| summarize
+    TargetDeviceCount = dcount(DeviceName),
+    TargetDevices = make_set(DeviceName, 50),
+    LogonTypes = make_set(LogonType, 10),
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp),
+    SuccessfulRemoteLogons = count()
+    by AccountDomain, AccountName, RemoteIP, Window = bin(Timestamp, 15m)
+| where TargetDeviceCount >= 3
+| extend DetectionName = "Possible lateral movement across multiple devices"
+| project Window, AccountDomain, AccountName, RemoteIP, TargetDeviceCount,
+          TargetDevices, LogonTypes, SuccessfulRemoteLogons, FirstSeen, LastSeen, DetectionName
+| order by TargetDeviceCount desc, SuccessfulRemoteLogons desc
