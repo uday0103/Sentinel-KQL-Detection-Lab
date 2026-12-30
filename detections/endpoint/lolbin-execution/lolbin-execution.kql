@@ -1,0 +1,12 @@
+// EP-03: suspicious LOLBin execution patterns
+// Microsoft Defender XDR Advanced Hunting — DeviceProcessEvents
+DeviceProcessEvents
+| where Timestamp >= ago(1d)
+| where FileName in~ ("rundll32.exe", "regsvr32.exe", "mshta.exe", "certutil.exe", "bitsadmin.exe", "wscript.exe", "cscript.exe")
+| extend Cmd = tolower(ProcessCommandLine)
+| where Cmd has_any ("http://", "https://", "javascript:", "vbscript:", "scrobj.dll",
+                     "urlcache", "download", " /transfer ", " -decode ")
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine,
+          InitiatingProcessFileName, InitiatingProcessCommandLine, SHA1, ReportId
+| extend DetectionName = "Suspicious LOLBin command-line pattern"
+| order by Timestamp desc
