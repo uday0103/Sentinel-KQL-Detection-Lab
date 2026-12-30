@@ -9,7 +9,7 @@ Monitor application consent and permission-grant audit events. Unreviewed consen
 - Operation names differ across event types and service updates. The query uses broad matching and returns target resources for analyst inspection rather than assuming a fixed JSON layout.
 
 ## KQL
-See [oauth-consent-grant.kql](../detections/endpoint/EP-01-suspicious-powershell.kql).
+See [oauth-consent-grant.kql](../detections/cloud/CL-01-oauth-consent-grant.kql).
 
 ## Expected alert
 Timestamp, operation, initiating actor, result, target resources, and correlation ID.
