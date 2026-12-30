@@ -1,0 +1,20 @@
+// EP-02: repeated failed remote logons
+// Microsoft Defender XDR Advanced Hunting — DeviceLogonEvents
+DeviceLogonEvents
+| where Timestamp >= ago(1d)
+| where ActionType == "LogonFailed"
+| where LogonType in~ ("RemoteInteractive", "Network", "Remote")
+| where isnotempty(RemoteIP) and isnotempty(AccountName)
+| summarize
+    FailedLogons = count(),
+    TargetedAccounts = make_set(strcat(AccountDomain, "\\", AccountName), 50),
+    DistinctAccounts = dcount(AccountName),
+    LogonTypes = make_set(LogonType, 10),
+    FailureReasons = make_set(FailureReason, 10),
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp)
+    by DeviceName, RemoteIP, Window = bin(Timestamp, 15m)
+| where FailedLogons >= 10
+| extend DetectionName = "Repeated remote logon failures"
+| project Window, DeviceName, RemoteIP, FailedLogons, DistinctAccounts, TargetedAccounts, LogonTypes, FailureReasons, FirstSeen, LastSeen, DetectionName
+| order by FailedLogons desc
